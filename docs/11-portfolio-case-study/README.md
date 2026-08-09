@@ -64,11 +64,10 @@ PBIP source makes changes reviewable but also creates large serialized diffs. De
 
 ## Interview summary
 
-Use the [60-second and technical interview pitch](interview-pitch.md). The [draft v1.0.0 release notes](release-notes-v1.0.0-draft.md) describe the exact candidate scope without implying that the release already exists.
+Use the [60-second and technical interview pitch](interview-pitch.md). The [`v1.0.0` release notes](release-notes-v1.0.0.md) describe the exact published scope and its evidence boundaries.
 
 ## Future roadmap
 
-- Final report screenshots and verified `v1.0.0` release.
 - Parameterized environment deployment and refresh orchestration.
 - Multi-account dynamic RLS testing in Power BI Service.
 - Optional Fabric/Databricks implementation using the same business and metric contracts.

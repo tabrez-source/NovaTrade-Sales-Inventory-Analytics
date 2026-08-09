@@ -1,6 +1,6 @@
-# NovaTrade v1.0.0 — draft release notes
+# NovaTrade v1.0.0
 
-> Draft only. Publish these notes after the final PR is merged, `main` CI is green, and the `v1.0.0` tag points to the verified merge commit.
+First portfolio release of the validated NovaTrade Sales & Inventory Analytics platform. All business data and identities are synthetic.
 
 ## Highlights
 
@@ -11,6 +11,7 @@
 - Dynamic branch-level RLS with global and regional scopes and fail-closed unexpected identities.
 - Automated PBIP, page, governance, RLS, accessibility, and repository-package validation in GitHub Actions.
 - Portfolio-ready documentation, diagrams, data/model/KPI definitions, operating guide, and case study.
+- Seven approved final-state screenshots covering the five public pages, model overview, and Mumbai-only RLS evidence.
 
 ## Validation summary
 
@@ -29,9 +30,9 @@
 - Dynamic RLS was manually tested in Desktop; multi-account dynamic Service assignment was not tested.
 - Automated Power BI Service deployment and production refresh monitoring are not included.
 
-## Before publishing
+## Release verification
 
-- Add approved final screenshots.
-- Replace this checklist with the final merge commit and CI link.
-- Confirm `CHANGELOG.md` moves the candidate scope from Unreleased to `1.0.0`.
-- Create an annotated tag and verify the GitHub Release assets/notes.
+- Change review: [PR #10](https://github.com/tabrez-source/NovaTrade-Sales-Inventory-Analytics/pull/10)
+- Automated checks: [Power BI CI](https://github.com/tabrez-source/NovaTrade-Sales-Inventory-Analytics/actions/workflows/powerbi-ci.yml)
+- Release tag and notes: [`v1.0.0`](https://github.com/tabrez-source/NovaTrade-Sales-Inventory-Analytics/releases/tag/v1.0.0)
+- Release evidence: [approved screenshot gallery](../../assets/screenshots/README.md)

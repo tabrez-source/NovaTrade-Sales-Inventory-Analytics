@@ -3,7 +3,9 @@
 All notable changes to NovaTrade are documented here. The project follows
 [Semantic Versioning](https://semver.org/) once a version is released.
 
-## Unreleased
+## [Unreleased]
+
+## [1.0.0] - 2026-08-09
 
 ### Added
 
@@ -13,6 +15,7 @@ All notable changes to NovaTrade are documented here. The project follows
 - Repository-package validator and cross-platform validation runner.
 - GitHub contribution, security, issue, pull-request, and ownership guidance.
 - Local private-workspace initialization script.
+- Seven approved final-state report, model, and synthetic RLS screenshots.
 
 ### Changed
 
@@ -21,9 +24,6 @@ All notable changes to NovaTrade are documented here. The project follows
 - Made the SQL staging data root configurable through SQLCMD.
 - Rewrote the README to reflect the validated ten-page report and dynamic RLS.
 
-### Release gate
 
-- Capture final report screenshots.
-- Run CI on the final packaging commit.
-- Review and merge the final pull request.
-- Create and verify tag and GitHub Release `v1.0.0`.
+[Unreleased]: https://github.com/tabrez-source/NovaTrade-Sales-Inventory-Analytics/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/tabrez-source/NovaTrade-Sales-Inventory-Analytics/releases/tag/v1.0.0

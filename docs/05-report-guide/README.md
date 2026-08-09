@@ -15,6 +15,8 @@ NovaTrade uses a 1440 × 810 canvas, a shared navigation rail, consistent metric
 - Filters: Year and Physical Region.
 - Guardrail: cross-region activity represents sales reach; it does not prove account reassignment.
 
+![Executive Overview](../../assets/screenshots/01-executive-overview.png)
+
 ### 2. Sales Performance
 
 **Question:** Which territories, Sales Heads, and distributors drove momentum?
@@ -23,6 +25,8 @@ NovaTrade uses a 1440 × 810 canvas, a shared navigation rail, consistent metric
 - Diagnostics: selected-year versus prior-year trend, territory mix, reporting-region growth, Sales Head ranking, and Top 5 distributors.
 - Filters: strict Year and corrected Reporting Region.
 - Guardrail: the first year shows `N/A` when no prior-year comparison exists.
+
+![Sales Performance](../../assets/screenshots/02-sales-performance.png)
 
 ### 3. Product Performance
 
@@ -33,6 +37,8 @@ NovaTrade uses a 1440 × 810 canvas, a shared navigation rail, consistent metric
 - Filters: strict Year and Reporting Region.
 - Guardrail: the approved catalog is 125 products; the earlier 200 figure belongs to distributors.
 
+![Product Performance](../../assets/screenshots/03-product-performance.png)
+
 ### 4. Inventory Operations
 
 **Question:** Where do receipts and outbound movement indicate replenishment pressure?
@@ -42,6 +48,8 @@ NovaTrade uses a 1440 × 810 canvas, a shared navigation rail, consistent metric
 - Filters: strict Year and fact-backed Operational Godown.
 - Guardrail: Net Stock Flow is movement, not Stock on Hand; no stockout claim is supported.
 
+![Inventory Operations](../../assets/screenshots/04-inventory-operations.png)
+
 ### 5. Management Insights
 
 **Question:** Which measurable sales and replenishment exceptions require ownership and follow-up?
@@ -50,6 +58,8 @@ NovaTrade uses a 1440 × 810 canvas, a shared navigation rail, consistent metric
 - Diagnostics: pressure-exposed revenue by category, Sales Head growth, and a deterministic product action queue.
 - Filters: strict Year and shared Product Category.
 - Guardrail: action labels prioritize investigation; they do not authorize purchasing, pricing, or territory changes.
+
+![Management Insights](../../assets/screenshots/05-management-insights.png)
 
 ## Hidden governance and support pages
 
@@ -71,6 +81,6 @@ NovaTrade uses a 1440 × 810 canvas, a shared navigation rail, consistent metric
 - Ranked values use compact display units without changing the underlying measure.
 - Hidden governance pages are excluded from standard consumer tabs.
 
-## Screenshot release gate
+## Release evidence
 
-The repository intentionally does not use the historical Stage 2 image as current proof. Before `v1.0.0`, capture the five final public pages plus the model and RLS validation pages according to [`assets/screenshots/README.md`](../../assets/screenshots/README.md). Captures must show the final labels, no role-view banner unless the screenshot is RLS evidence, no personal UPN, and no clipped or loading visuals.
+The five public pages above, the [Data Model Overview](../../assets/screenshots/06-data-model-overview.png), and the [Mumbai RLS validation](../../assets/screenshots/07-rls-validation-mumbai.png) form the approved `v1.0.0` screenshot set. The repository intentionally excludes the historical Stage 2 image from current proof. Future captures must follow the [screenshot evidence rules](../../assets/screenshots/README.md#recapture-rules).

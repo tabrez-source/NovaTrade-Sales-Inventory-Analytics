@@ -9,6 +9,8 @@ NovaTrade is an end-to-end business intelligence portfolio project for a synthet
 
 > **Data disclosure:** All companies, people, identities, transactions, and figures are synthetic and illustrative. NovaTrade is independent and is not affiliated with a real company.
 
+![NovaTrade Executive Overview](assets/screenshots/01-executive-overview.png)
+
 ## At a glance
 
 | Area | Implemented scope |
@@ -57,6 +59,8 @@ See the [solution architecture](docs/03-solution-architecture/README.md), [star 
 | Management Insights | Which measurable exceptions require ownership and follow-up? |
 
 The report also contains hidden validation, model, business-rule, RLS, and UI-support pages. Detailed page guidance is in the [report guide](docs/05-report-guide/README.md).
+
+See the complete [approved screenshot gallery](assets/screenshots/README.md), including the data-model and Mumbai RLS validation evidence.
 
 ## Repository map
 
@@ -107,9 +111,9 @@ The validation summary and evidence boundaries are documented in [validation and
 
 Dynamic branch-level RLS was manually validated in Power BI Desktop with authorized regional, executive, and unknown personas. Automated fixtures additionally validate inactive-user fail-closed behavior. Static branch-level behavior was validated in Power BI Service. Multi-account dynamic identity assignment in the Service was not tested, so it is not claimed.
 
-## Current release state
+## Release
 
-`v1.0.0` is a release candidate until final screenshots, CI on the packaging commit, PR review, merge to `main`, tag creation, and GitHub Release verification are complete. See the [draft release notes](docs/11-portfolio-case-study/release-notes-v1.0.0-draft.md).
+[`v1.0.0`](https://github.com/tabrez-source/NovaTrade-Sales-Inventory-Analytics/releases/tag/v1.0.0) is the first portfolio release. It packages the validated PBIP source, reproducible data and SQL scripts, dynamic RLS fixtures, automated QA, documentation, and seven approved final-state screenshots. See the [release notes](docs/11-portfolio-case-study/release-notes-v1.0.0.md).
 
 ## Documentation
 

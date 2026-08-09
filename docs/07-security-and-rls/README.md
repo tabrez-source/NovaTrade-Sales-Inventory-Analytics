@@ -58,6 +58,10 @@ The filtered branch dimension reaches `FactSales` through BranchKey and `FactInv
 | Automated inactive fixture | 0 | Fail closed |
 | Static Branch 1 Service test | 1 | Branch 1 only; temporary role removed before release |
 
+The approved release evidence below uses only the reserved synthetic Mumbai identity. It shows one visible branch, Mumbai-only reconciliation, and six-year totals isolated to West/Mumbai.
+
+![RLS Validation — Mumbai](../../assets/screenshots/07-rls-validation-mumbai.png)
+
 ## Validated claims
 
 - **Power BI Desktop:** global CEO, Mumbai regional, and unknown-user personas were manually validated on the hidden all-time page.

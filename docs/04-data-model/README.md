@@ -4,6 +4,8 @@
 
 The Power BI model is an Import-mode, two-fact star schema. Relationships are active, one-to-many, and single-direction from dimensions to facts. Auto Date/Time is disabled, and reusable DAX is centralized in the `Measuress` table.
 
+![Data Model Overview](../../assets/screenshots/06-data-model-overview.png)
+
 ## Star schema
 
 ```mermaid

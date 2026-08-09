@@ -70,4 +70,4 @@ SQL validation scripts are co-located with each numbered SQL stage so the valida
 - Desktop identity simulation proves DAX/RLS behavior but not multi-account Power BI Service assignment.
 - Internal reconciliation proves model consistency, not certification of a real external source.
 - The prior Microsoft PBIR schema check passed with zero errors/warnings on 2026-08-03; the command must be rerun on the final packaging commit before `v1.0.0` if the external CLI is available.
-- Final report screenshots are still a release gate and must be captured from the validated final state.
+- Seven final-state screenshots were reviewed and added for `v1.0.0`: five public analytical pages, the model overview, and synthetic Mumbai RLS evidence.
