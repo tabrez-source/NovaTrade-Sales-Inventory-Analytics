@@ -4,7 +4,7 @@
     {
       "ordinal": 0,
       "scrollPosition": {
-        "x": 316.20620518761865,
+        "x": 0,
         "y": 0
       },
       "nodes": [
@@ -146,6 +146,19 @@
           "nodeIndex": "Measuress",
           "size": {
             "height": 200,
+            "width": 234
+          },
+          "zIndex": 0
+        },
+        {
+          "location": {
+            "x": 2510.5595773782143,
+            "y": 245.83755979965611
+          },
+          "nodeIndex": "Security UserAccess",
+          "nodeLineageTag": "7c510491-ce70-48f0-9175-2c1a9f0e2369",
+          "size": {
+            "height": 224,
             "width": 234
           },
           "zIndex": 0

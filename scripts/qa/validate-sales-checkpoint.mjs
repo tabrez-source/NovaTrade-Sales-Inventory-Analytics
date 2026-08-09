@@ -540,7 +540,7 @@ async function validateModel() {
     path.join(
       root,
       "scripts",
-      "data_generation",
+    "data",
       "02_generate_business_master.py",
     ),
     "utf8",

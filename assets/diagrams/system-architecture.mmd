@@ -1,0 +1,10 @@
+flowchart TD
+    A["Synthetic product seed"] --> B["Python data generation"]
+    B --> C["CSV and SQL-load TSV files"]
+    C --> D["NovaTrade_Staging"]
+    D --> E["NovaTrade_OLTP"]
+    E --> F["NovaTrade_DW"]
+    F --> G["Power BI import model"]
+    G --> H["Decision reports"]
+    I["Security mapping"] --> G
+    J["QA and CI validators"] --> G

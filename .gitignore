@@ -7,8 +7,12 @@ __pycache__/
 
 # Virtual environments and secrets
 .env
+.env.*
+!.env.example
 venv/
 .venv/
+credentials*.json
+secrets/
 
 # Large or generated data
 data/raw/
@@ -22,6 +26,10 @@ data/sql_load/
 !data/sample/
 !data/sample/*.csv
 !data/sample/*.tsv
+!data/sample/*.md
+
+# Local-only NovaTrade workspace if it is accidentally created in the repo
+NovaTrade-Private/
 
 # SQL Server artifacts
 *.bak
@@ -49,3 +57,5 @@ Thumbs.db
 *.temp
 *.cache.pbi/
 *.zip
+*.7z
+*.rar

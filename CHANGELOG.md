@@ -1,0 +1,29 @@
+# Changelog
+
+All notable changes to NovaTrade are documented here. The project follows
+[Semantic Versioning](https://semver.org/) once a version is released.
+
+## [Unreleased]
+
+## [1.0.0] - 2026-08-09
+
+### Added
+
+- Portfolio-ready repository structure and numbered documentation journey.
+- System architecture, star-schema, RLS, and CI/CD diagram sources.
+- Data dictionary, KPI/DAX catalogue, report guide, case study, and operating guide.
+- Repository-package validator and cross-platform validation runner.
+- GitHub contribution, security, issue, pull-request, and ownership guidance.
+- Local private-workspace initialization script.
+- Seven approved final-state report, model, and synthetic RLS screenshots.
+
+### Changed
+
+- Consolidated historical phase and repair notes under `docs/archive/`.
+- Renamed data-generation and SQL stage folders for consistent navigation.
+- Made the SQL staging data root configurable through SQLCMD.
+- Rewrote the README to reflect the validated ten-page report and dynamic RLS.
+
+
+[Unreleased]: https://github.com/tabrez-source/NovaTrade-Sales-Inventory-Analytics/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/tabrez-source/NovaTrade-Sales-Inventory-Analytics/releases/tag/v1.0.0

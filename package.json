@@ -1,0 +1,14 @@
+{
+  "name": "novatrade-sales-inventory-analytics",
+  "version": "1.0.0-rc.1",
+  "private": true,
+  "description": "Repository validation commands for the NovaTrade Power BI portfolio project.",
+  "scripts": {
+    "qa": "node scripts/qa/run-all-validations.mjs .",
+    "qa:package": "node scripts/qa/validate-repository-package.mjs .",
+    "qa:pbip": "node scripts/qa/validate-pbip-repository.mjs ."
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

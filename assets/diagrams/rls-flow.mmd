@@ -1,0 +1,9 @@
+flowchart TD
+    A["USERPRINCIPALNAME()"] --> B["Security UserAccess"]
+    B --> C{"Active matching grant?"}
+    C -->|Global| D["All DimBranch rows"]
+    C -->|Regional| E["Mapped DimBranch row"]
+    C -->|No match| F["No DimBranch rows"]
+    D --> G["FactSales + FactInventoryMovement"]
+    E --> G
+    F --> G

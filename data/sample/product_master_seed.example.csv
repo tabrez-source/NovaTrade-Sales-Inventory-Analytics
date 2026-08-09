@@ -1,0 +1,7 @@
+Status,SKU,Category,ModelNumber,Specification,PackageQty,BasePrice,PriceListDate,PriceListBranch
+include,NT-MB-001,Mosquito Bat,MB-001,Rechargeable synthetic demo model,12,450,2020-01-01,All Branches
+include,NT-BT-001,Battery,BT-001,AA alkaline synthetic demo pack,50,180,2020-01-01,All Branches
+include,NT-TL-001,Metal Torch,TL-001,LED metal synthetic demo torch,12,620,2020-01-01,All Branches
+include,NT-KS-001,Kisan Small Torch,KS-001,Compact synthetic demo torch,24,280,2020-01-01,All Branches
+include,NT-KB-001,Kisan Big Torch,KB-001,Large synthetic demo torch,12,520,2020-01-01,All Branches
+include,NT-EL-001,Emergency Light,EL-001,Rechargeable synthetic demo light,6,1100,2020-01-01,All Branches

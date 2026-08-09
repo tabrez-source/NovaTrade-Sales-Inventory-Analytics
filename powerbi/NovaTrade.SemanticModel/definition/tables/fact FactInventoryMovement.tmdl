@@ -127,7 +127,7 @@ table 'fact FactInventoryMovement'
 		annotation SummarizationSetBy = Automatic
 
 	column FromGodown =
-			
+
 			LOOKUPVALUE(
 			    'dim DimToGodown'[GodownName],
 			    'dim DimToGodown'[GodownKey],
@@ -139,7 +139,7 @@ table 'fact FactInventoryMovement'
 		annotation SummarizationSetBy = Automatic
 
 	column ToGodown =
-			
+
 			LOOKUPVALUE(
 			    'dim DimToGodown'[GodownName],
 			    'dim DimToGodown'[GodownKey],
@@ -151,18 +151,18 @@ table 'fact FactInventoryMovement'
 		annotation SummarizationSetBy = Automatic
 
 	column MovementGodown =
-			
+
 			SWITCH(
 			    TRUE(),
 			    COALESCE('fact FactInventoryMovement'[InwardQuantity], 0) > 0,
 			        'fact FactInventoryMovement'[ToGodown],
-			
+
 			    COALESCE('fact FactInventoryMovement'[OutwardQuantity], 0) > 0,
 			        'fact FactInventoryMovement'[FromGodown],
-			
+
 			    NOT ISBLANK('fact FactInventoryMovement'[ToGodown]),
 			        'fact FactInventoryMovement'[ToGodown],
-			
+
 			    'fact FactInventoryMovement'[FromGodown]
 			)
 		lineageTag: 4e05b887-142c-4236-9e55-d12aaa1e3598
@@ -185,8 +185,8 @@ table 'fact FactInventoryMovement'
 			        NOT ISBLANK ( ToBranchID ), ToBranchID,
 			        FromBranchID
 			    )
-		isHidden
 		dataType: int64
+		isHidden
 		formatString: 0
 		lineageTag: 93cfb83c-0f5c-4140-bc4e-14c26363aa26
 		summarizeBy: none
@@ -205,4 +205,3 @@ table 'fact FactInventoryMovement'
 	annotation PBI_NavigationStepName = Navigation
 
 	annotation PBI_ResultType = Table
-

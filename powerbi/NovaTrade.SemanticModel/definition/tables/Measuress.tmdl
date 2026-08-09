@@ -2,7 +2,7 @@ table Measuress
 	lineageTag: 3d44b202-66c2-42af-bc49-11f8ceaf36cb
 
 	measure 'Total Sales' =
-			
+
 			SUM ( 'fact FactSales'[LineTotal] )
 		formatString: "₹"#,0.00;#,0.00\ -"₹";"₹"#,0.00
 		displayFolder: 01_FoundationKPIs
@@ -11,28 +11,28 @@ table Measuress
 		annotation PBI_FormatHint = {"currencyCulture":"hi-IN"}
 
 	measure 'Total Quantity Sold' =
-			
+
 			SUM ( 'fact FactSales'[Quantity] )
 		formatString: 0
 		displayFolder: 01_FoundationKPIs
 		lineageTag: 3e3bb17c-9621-45ff-8a57-ac2ba095b1de
 
 	measure 'Sales Row Count' =
-			
+
 			COUNTROWS ( 'fact FactSales' )
 		formatString: 0
 		displayFolder: 04_Validation
 		lineageTag: 4769165b-0c21-467c-84f5-37cc6d4c50dd
 
 	measure 'Sales Order Count' =
-			
+
 			DISTINCTCOUNT ( 'fact FactSales'[OrderNumber] )
 		formatString: 0
 		displayFolder: 01_FoundationKPIs
 		lineageTag: fe4f6bdf-c855-49e4-aa30-df779855515d
 
 	measure 'Average Line Sales' =
-			
+
 			AVERAGE ( 'fact FactSales'[LineTotal] )
 		formatString: "₹"#,0.00;#,0.00\ -"₹";"₹"#,0.00
 		displayFolder: 01_FoundationKPIs
@@ -41,49 +41,49 @@ table Measuress
 		annotation PBI_FormatHint = {"currencyCulture":"hi-IN"}
 
 	measure 'Active Distributors' =
-			
+
 			DISTINCTCOUNT ( 'fact FactSales'[DistributorKey] )
 		formatString: 0
 		displayFolder: 01_FoundationKPIs
 		lineageTag: 98469789-14b1-4358-881e-de3ddb5d8feb
 
 	measure 'Inventory Row Count' =
-			
+
 			COUNTROWS ( 'fact FactInventoryMovement' )
 		formatString: 0
 		displayFolder: 04_Validation
 		lineageTag: c9c18c38-eb52-491e-89db-7c134897d8f5
 
 	measure 'Total Inward Quantity' =
-			
+
 			SUM ( 'fact FactInventoryMovement'[InwardQuantity] )
 		formatString: 0
 		displayFolder: 03_Inventory
 		lineageTag: a53e7f78-028a-4a38-8a21-841c971850b3
 
 	measure 'Total Outward Quantity' =
-			
+
 			SUM ( 'fact FactInventoryMovement'[OutwardQuantity] )
 		formatString: 0
 		displayFolder: 03_Inventory
 		lineageTag: 749c7b2b-9f73-4fcd-a018-621aeb3b0099
 
 	measure 'Total Transfer Quantity' =
-			
+
 			SUM ( 'fact FactInventoryMovement'[TransferQuantity] )
 		formatString: 0
 		displayFolder: 03_Inventory
 		lineageTag: 289b1017-2db3-4398-89a6-052d38a873f4
 
 	measure 'Net Movement Quantity' =
-			
+
 			[Total Inward Quantity] - [Total Outward Quantity]
 		formatString: 0
 		displayFolder: 03_Inventory
 		lineageTag: 9d710b46-e718-4e27-829e-1aa0463fe82d
 
 	measure 'Sales YTD' =
-			
+
 			TOTALYTD (
 			    [Total Sales],
 			    'dim DimDate'[FullDate]
@@ -95,7 +95,7 @@ table Measuress
 		annotation PBI_FormatHint = {"currencyCulture":"hi-IN"}
 
 	measure 'Previous Month Sales' =
-			
+
 			VAR PrevMonthSales =
 			    CALCULATE (
 			        [Total Sales],
@@ -114,7 +114,7 @@ table Measuress
 		annotation PBI_FormatHint = {"currencyCulture":"hi-IN"}
 
 	measure 'MoM Sales Change' =
-			
+
 			VAR PreviousMonthSales =
 			    [Previous Month Sales]
 			RETURN
@@ -134,7 +134,7 @@ table Measuress
 		annotation PBI_FormatHint = {"currencyCulture":"hi-IN"}
 
 	measure 'MoM Sales Change %' =
-			
+
 			VAR PreviousMonthSales =
 			    [Previous Month Sales]
 			RETURN
@@ -152,7 +152,7 @@ table Measuress
 		lineageTag: 48362285-e7f2-4147-ab26-9882f38a0b89
 
 	measure 'Previous Year Sales' =
-			
+
 			CALCULATE (
 			    [Total Sales],
 			    SAMEPERIODLASTYEAR ( 'dim DimDate'[FullDate] )
@@ -164,7 +164,7 @@ table Measuress
 		annotation PBI_FormatHint = {"currencyCulture":"hi-IN"}
 
 	measure 'YoY Sales Change' =
-			
+
 			VAR PrevYearSales =
 			    [Previous Year Sales]
 			RETURN
@@ -180,7 +180,7 @@ table Measuress
 		annotation PBI_FormatHint = {"currencyCulture":"hi-IN"}
 
 	measure 'YoY Sales Change %' =
-			
+
 			VAR PrevYearSales =
 			    [Previous Year Sales]
 			RETURN
@@ -207,7 +207,7 @@ table Measuress
 		lineageTag: 6d6fa624-2e16-4fa9-a4b5-78ee4ae8c420
 
 	measure 'Running Total Sales' =
-			
+
 			VAR MaxVisibleDate =
 			    MAX ( 'dim DimDate'[FullDate] )
 			RETURN
@@ -225,7 +225,7 @@ table Measuress
 		annotation PBI_FormatHint = {"currencyCulture":"hi-IN"}
 
 	measure 'Average Order Value' =
-			
+
 			DIVIDE (
 			    [Total Sales],
 			    [Sales Order Count]
@@ -237,7 +237,7 @@ table Measuress
 		annotation PBI_FormatHint = {"currencyCulture":"hi-IN"}
 
 	measure 'Average Movement Quantity' =
-			
+
 			DIVIDE(
 			    [Total Inward Quantity] + [Total Outward Quantity],
 			    [Movement Row Count]
@@ -247,7 +247,7 @@ table Measuress
 		lineageTag: 9b6db9a0-fe48-4a57-87d8-cbf0e9c5943f
 
 	measure 'Sales per Active Distributor' =
-			
+
 			DIVIDE (
 			    [Total Sales],
 			    [Active Distributors]
@@ -259,7 +259,7 @@ table Measuress
 		annotation PBI_FormatHint = {"currencyCulture":"hi-IN"}
 
 	measure 'Product Rank by Sales' =
-			
+
 			RANKX (
 			    ALLSELECTED ( 'dim DimProduct'[ProductName] ),
 			    [Total Sales],
@@ -272,7 +272,7 @@ table Measuress
 		lineageTag: 7828e0ff-6b7e-46ff-a1a7-a4e76682602c
 
 	measure 'Distributor Rank by Sales' =
-			
+
 			RANKX (
 			    ALLSELECTED ( 'dim DimDistributor'[DistributorName] ),
 			    [Total Sales],
@@ -285,7 +285,7 @@ table Measuress
 		lineageTag: 3e588350-cbe1-487d-a70b-0fce69cc7057
 
 	measure 'Sales Head Rank by Sales' =
-			
+
 			RANKX (
 			    ALLSELECTED ( 'dim DimSalesHead'[SalesHeadName] ),
 			    [Total Sales],
@@ -298,7 +298,7 @@ table Measuress
 		lineageTag: aeaca069-8e2a-4d54-908b-7b2979eb29df
 
 	measure 'Sales Head Sales Contribution %' =
-			
+
 			DIVIDE (
 			    [Total Sales],
 			    CALCULATE (
@@ -311,7 +311,7 @@ table Measuress
 		lineageTag: b10e4bd1-0ef1-4f77-a395-f392fa034b98
 
 	measure 'Distributor Sales Contribution %' =
-			
+
 			DIVIDE (
 			    [Total Sales],
 			    CALCULATE (
@@ -324,7 +324,7 @@ table Measuress
 		lineageTag: 7aa44fd0-8e04-42d3-a3fc-1385e7a366ab
 
 	measure 'Region Sales Contribution %' =
-			
+
 			DIVIDE (
 			    [Total Sales],
 			    CALCULATE (
@@ -337,7 +337,7 @@ table Measuress
 		lineageTag: c622bf86-cd65-489a-966e-600f9d3cc00b
 
 	measure 'Product Sales Contribution within category%' =
-			
+
 			DIVIDE (
 			    [Total Sales],
 			    CALCULATE (
@@ -350,7 +350,7 @@ table Measuress
 		lineageTag: 2a03fc6c-39cd-4209-8fbf-4c9a727cd84d
 
 	measure 'Category Sales Contribution %' =
-			
+
 			DIVIDE (
 			    [Total Sales],
 			    CALCULATE (
@@ -363,7 +363,7 @@ table Measuress
 		lineageTag: 7c1b03a9-2281-4350-9ef6-77c849d62846
 
 	measure 'Cross Region Sales' =
-			
+
 			CALCULATE (
 			    [Total Sales],
 			    'fact FactSales'[IsCrossRegionSale] = TRUE ()
@@ -375,7 +375,7 @@ table Measuress
 		annotation PBI_FormatHint = {"currencyCulture":"hi-IN"}
 
 	measure 'Cross Region Sales %' =
-			
+
 			DIVIDE (
 			    [Cross Region Sales],
 			    [Total Sales]
@@ -385,7 +385,7 @@ table Measuress
 		lineageTag: 8bc9f10c-189e-4508-bef6-59994534ad9b
 
 	measure 'Assigned-Region Sales' =
-			
+
 			CALCULATE (
 			    [Total Sales],
 			    'fact FactSales'[IsCrossRegionSale] = FALSE ()
@@ -397,7 +397,7 @@ table Measuress
 		annotation PBI_FormatHint = {"currencyCulture":"hi-IN"}
 
 	measure 'Outside Assigned Sales Head Sales' =
-			
+
 			CALCULATE (
 			    [Total Sales],
 			    'fact FactSales'[IsOutsideAssignedSalesHead] = TRUE ()
@@ -409,7 +409,7 @@ table Measuress
 		annotation PBI_FormatHint = {"currencyCulture":"hi-IN"}
 
 	measure 'Outside Assigned Sales Head Sales %' =
-			
+
 			DIVIDE (
 			    [Outside Assigned Sales Head Sales],
 			    [Total Sales]
@@ -419,7 +419,7 @@ table Measuress
 		lineageTag: 577531c5-9d4c-4e66-b906-dc7201ed0e91
 
 	measure 'Distinct Products Sold' =
-			
+
 			DISTINCTCOUNT ( 'fact FactSales'[ProductKey] )
 		formatString: 0
 		displayFolder: 04_Validation
@@ -463,21 +463,21 @@ table Measuress
 		lineageTag: 6d691914-c9f8-445d-a3d1-f27173830ac4
 
 	measure 'Distinct Sales Heads' =
-			
+
 			DISTINCTCOUNT ( 'fact FactSales'[SalesHeadKey] )
 		formatString: 0
 		displayFolder: 04_Validation
 		lineageTag: 91223f85-57c5-4fe1-a967-27280b01011c
 
 	measure 'Distinct Branches' =
-			
+
 			DISTINCTCOUNT ( 'fact FactSales'[BranchKey] )
 		formatString: 0
 		displayFolder: 04_Validation
 		lineageTag: d540bc0f-1f4d-45ac-8dde-6d4f632d9375
 
 	measure 'Average Selling Price' =
-			
+
 			DIVIDE (
 			    [Total Sales],
 			    [Total Quantity Sold]
@@ -489,7 +489,7 @@ table Measuress
 		annotation PBI_FormatHint = {"currencyCulture":"hi-IN"}
 
 	measure 'Product Quantity Contribution %' =
-			
+
 			DIVIDE (
 			    [Total Quantity Sold],
 			    CALCULATE (
@@ -503,7 +503,7 @@ table Measuress
 		annotation PBI_FormatHint = {"isGeneralNumber":true}
 
 	measure 'Product Sales Contribution %' =
-			
+
 			DIVIDE (
 			    [Total Sales],
 			    CALCULATE (
@@ -728,14 +728,14 @@ table Measuress
 		lineageTag: 8d842cab-cac1-419c-a40f-eb8a8866b997
 
 	measure 'Total Movement Quantity' =
-			
+
 			[Total Inward Quantity] + [Total Outward Quantity]
 		formatString: 0
 		displayFolder: 03_Inventory
 		lineageTag: cda3ff51-318f-49e8-9f3a-4d9e350819e8
 
 	measure 'Movement Row Count' =
-			
+
 			COUNTROWS('fact FactInventoryMovement')
 		formatString: 0
 		displayFolder: 03_Inventory
@@ -971,6 +971,38 @@ table Measuress
 			)
 		displayFolder: 11_Report Validation
 		lineageTag: 4e126490-9671-4d0c-9666-9b8ff363ab12
+
+	measure 'RLS Effective User' =
+
+			COALESCE ( USERPRINCIPALNAME (), "UNAVAILABLE" )
+		displayFolder: 12_RLS Validation
+		lineageTag: 9fddca46-741a-4f4e-9cdf-8d176cad3e01
+
+	measure 'RLS Visible Branch Count' =
+
+			COUNTROWS ( VALUES ( 'dim DimBranch'[BranchID] ) )
+		formatString: 0
+		displayFolder: 12_RLS Validation
+		lineageTag: 9fddca46-741a-4f4e-9cdf-8d176cad3e02
+
+	measure 'RLS Visible Branches' =
+
+			VAR VisibleBranches =
+			    VALUES ( 'dim DimBranch'[BranchName] )
+			RETURN
+			IF (
+			    COUNTROWS ( VisibleBranches ) = 0,
+			    "NO ACCESS",
+			    CONCATENATEX (
+			        VisibleBranches,
+			        'dim DimBranch'[BranchName],
+			        ", ",
+			        'dim DimBranch'[BranchName],
+			        ASC
+			    )
+			)
+		displayFolder: 12_RLS Validation
+		lineageTag: 9fddca46-741a-4f4e-9cdf-8d176cad3e03
 
 	column Value
 		isHidden

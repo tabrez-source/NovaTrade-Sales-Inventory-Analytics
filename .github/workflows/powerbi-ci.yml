@@ -5,17 +5,47 @@ on:
     branches:
       - main
     paths:
+      - ".gitattributes"
+      - ".gitignore"
+      - "README.md"
+      - "CHANGELOG.md"
+      - "CONTRIBUTING.md"
+      - "LICENSE"
+      - "SECURITY.md"
+      - "package.json"
+      - "requirements.txt"
+      - "assets/**"
+      - "data/sample/**"
+      - "docs/**"
       - "powerbi/**"
+      - "sql/**"
+      - "scripts/data/**"
       - "scripts/qa/**"
       - "scripts/powerbi/**"
+      - "scripts/setup/**"
       - ".github/workflows/powerbi-ci.yml"
   push:
     branches:
       - main
     paths:
+      - ".gitattributes"
+      - ".gitignore"
+      - "README.md"
+      - "CHANGELOG.md"
+      - "CONTRIBUTING.md"
+      - "LICENSE"
+      - "SECURITY.md"
+      - "package.json"
+      - "requirements.txt"
+      - "assets/**"
+      - "data/sample/**"
+      - "docs/**"
       - "powerbi/**"
+      - "sql/**"
+      - "scripts/data/**"
       - "scripts/qa/**"
       - "scripts/powerbi/**"
+      - "scripts/setup/**"
       - ".github/workflows/powerbi-ci.yml"
   workflow_dispatch:
 
@@ -55,10 +85,25 @@ jobs:
           set -euo pipefail
           zero_sha="0000000000000000000000000000000000000000"
           checked_paths=(
+            ".gitattributes"
+            ".gitignore"
+            "README.md"
+            "CHANGELOG.md"
+            "CONTRIBUTING.md"
+            "LICENSE"
+            "SECURITY.md"
+            "package.json"
+            "requirements.txt"
             ":(glob).github/workflows/*.yml"
             ":(glob).github/workflows/*.yaml"
+            ":(glob)assets/**/*.mmd"
+            ":(glob)data/sample/**"
+            ":(glob)docs/**"
+            ":(glob)scripts/data/*.py"
             ":(glob)scripts/qa/*.mjs"
             ":(glob)scripts/powerbi/*.mjs"
+            ":(glob)scripts/setup/*.ps1"
+            ":(glob)sql/**/*.sql"
           )
 
           if [[ "$EVENT_NAME" == "pull_request" ]]; then
@@ -69,11 +114,17 @@ jobs:
             git diff-tree --check --root -r "$HEAD_SHA" -- "${checked_paths[@]}"
           fi
 
+      - name: Validate repository package
+        run: node scripts/qa/validate-repository-package.mjs .
+
       - name: Validate PBIP repository structure
         run: node scripts/qa/validate-pbip-repository.mjs .
 
       - name: Validate RLS governance checkpoint
         run: node scripts/qa/validate-rls-governance-checkpoint.mjs .
+
+      - name: Validate all-time RLS test page
+        run: node scripts/qa/validate-rls-validation-all-time.mjs .
 
       - name: Validate Executive checkpoint
         run: node scripts/qa/validate-executive-checkpoint.mjs . --no-write
