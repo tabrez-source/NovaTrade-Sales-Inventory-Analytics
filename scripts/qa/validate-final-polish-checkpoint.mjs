@@ -48,6 +48,10 @@ const expectedPages = {
     title: "Measures & Validation Center",
     subtitle: "Validate KPIs and relationship integrity under active filters.",
   },
+  "23cb36a80e3d6e90d5eb": {
+    title: "RLS Validation — All Time",
+    subtitle: "Verify six-year branch access under the active security role.",
+  },
   "1f4b43e6cf3bae8af6ab": {
     title: "Data Model Overview",
     subtitle: "Two-fact star schema, conformed dimensions and one-way filters.",

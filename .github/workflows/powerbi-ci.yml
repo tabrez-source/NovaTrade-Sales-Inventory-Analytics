@@ -75,6 +75,9 @@ jobs:
       - name: Validate RLS governance checkpoint
         run: node scripts/qa/validate-rls-governance-checkpoint.mjs .
 
+      - name: Validate all-time RLS test page
+        run: node scripts/qa/validate-rls-validation-all-time.mjs .
+
       - name: Validate Executive checkpoint
         run: node scripts/qa/validate-executive-checkpoint.mjs . --no-write
 

@@ -30,6 +30,7 @@ const expectedPublicPages = new Set([
 const expectedHiddenPages = new Set([
   "00_UI Template",
   "DAX & Measures Validation",
+  "RLS Validation — All Time",
   "Data Model Overview",
   "Business Logic & Notes",
 ]);

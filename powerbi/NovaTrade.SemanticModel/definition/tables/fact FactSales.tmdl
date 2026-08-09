@@ -153,7 +153,7 @@ table 'fact FactSales'
 		annotation SummarizationSetBy = Automatic
 
 	column 'Cross Region Type' =
-			
+
 			IF (
 			    'fact FactSales'[IsCrossRegionSale] = TRUE (),
 			    "Cross-Region Sales",
@@ -176,4 +176,3 @@ table 'fact FactSales'
 	annotation PBI_NavigationStepName = Navigation
 
 	annotation PBI_ResultType = Table
-

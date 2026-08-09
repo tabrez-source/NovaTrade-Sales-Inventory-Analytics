@@ -104,7 +104,6 @@ table 'dim DimDate'
 
 		annotation SummarizationSetBy = User
 
-
 	partition 'dim DimDate' = m
 		mode: import
 		source =
@@ -120,4 +119,3 @@ table 'dim DimDate'
 	annotation PBI_NavigationStepName = Navigation
 
 	annotation PBI_ResultType = Table
-
