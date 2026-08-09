@@ -1,5 +1,5 @@
 -- =============================================
--- Project: Akari Sales & Inventory Analytics
+-- Project: NovaTrade Sales & Inventory Analytics
 -- Phase: 02 - SQL Server Staging
 -- Script: 02_create_schemas.sql
 -- Purpose: Create schemas for staging layer

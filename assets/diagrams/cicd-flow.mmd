@@ -1,0 +1,10 @@
+flowchart TD
+    A["Pull request or main push"] --> B["Checkout exact commit"]
+    B --> C["Changed-file formatting"]
+    C --> D["Repository package checks"]
+    D --> E["PBIP + RLS checks"]
+    E --> F["Five page checkpoints"]
+    F --> G["Governance + accessibility"]
+    G --> H{"All green?"}
+    H -->|Yes| I["Eligible for review/merge"]
+    H -->|No| J["Fix and rerun"]

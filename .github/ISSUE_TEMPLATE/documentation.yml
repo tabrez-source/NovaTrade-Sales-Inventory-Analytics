@@ -1,0 +1,20 @@
+name: Documentation improvement
+description: Suggest a clearer explanation, correction, diagram, or reproduction step.
+title: "docs: "
+labels:
+  - documentation
+body:
+  - type: textarea
+    id: location
+    attributes:
+      label: Document or section
+      description: Link to the file/heading that should change.
+    validations:
+      required: true
+  - type: textarea
+    id: improvement
+    attributes:
+      label: Proposed improvement
+      description: Explain what is unclear, stale, or missing and the expected correction.
+    validations:
+      required: true

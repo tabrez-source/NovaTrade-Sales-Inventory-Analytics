@@ -1,5 +1,5 @@
 /*
-    Project: Akari Sales & Inventory Analytics Platform
+    Project: NovaTrade Sales & Inventory Analytics Platform
     Phase: 2 - SQL Server Staging
     Script: 05_data_validation.sql
     Purpose: Validate staging data after bulk load

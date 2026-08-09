@@ -1,0 +1,12 @@
+erDiagram
+    DIM_DATE ||--o{ FACT_SALES : OrderDateKey
+    DIM_PRODUCT ||--o{ FACT_SALES : ProductKey
+    DIM_DISTRIBUTOR ||--o{ FACT_SALES : DistributorKey
+    DIM_SALES_HEAD ||--o{ FACT_SALES : SalesHeadKey
+    DIM_BRANCH ||--o{ FACT_SALES : BranchKey
+    DIM_GODOWN ||--o{ FACT_SALES : FulfillmentGodownKey
+    DIM_DATE ||--o{ FACT_INVENTORY_MOVEMENT : MovementDateKey
+    DIM_PRODUCT ||--o{ FACT_INVENTORY_MOVEMENT : ProductKey
+    DIM_FROM_GODOWN ||--o{ FACT_INVENTORY_MOVEMENT : FromGodownKey
+    DIM_TO_GODOWN ||--o{ FACT_INVENTORY_MOVEMENT : ToGodownKey
+    DIM_BRANCH ||--o{ FACT_INVENTORY_MOVEMENT : MovementBranchID

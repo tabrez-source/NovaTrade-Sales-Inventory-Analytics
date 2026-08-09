@@ -1,5 +1,5 @@
 -- =============================================
--- Project: Akari Sales & Inventory Analytics
+-- Project: NovaTrade Sales & Inventory Analytics
 -- Phase: Staging
 -- Script: 03_create_staging_tables.sql
 -- =============================================

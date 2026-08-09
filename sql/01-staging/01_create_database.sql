@@ -1,5 +1,5 @@
 -- =============================================
--- Project: Akari Sales & Inventory Analytics
+-- Project: NovaTrade Sales & Inventory Analytics
 -- Phase: 02 - SQL Server Staging
 -- Script: 01_create_database.sql
 -- Purpose: Create the staging database
