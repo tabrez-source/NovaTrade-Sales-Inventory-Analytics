@@ -41,9 +41,9 @@ godowns = pd.DataFrame([
 # -------------------------
 sales_heads_data = [
     [1, "Kabir Sales Mumbai", 1, "West", 1],
-    
+
     [2, "Vikram Sales Chennai", 2, "South", 1],
-    
+
     [3, "Ravindra Sales Delhi", 3, "North", 1],
 
     [4, "Debashis Sales Kolkata", 4, "East", 1],
