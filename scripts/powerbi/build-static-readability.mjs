@@ -19,6 +19,7 @@ const visualChanges = [
     type: "lineChart",
     title: "Monthly Sales Revenue",
     apply(visual) {
+      setPosition(visual, { x: 208, width: 374 });
       setLineLabels(visual, {
         displayUnits: 1000000,
         precision: 1,
@@ -80,7 +81,10 @@ const visualChanges = [
     visualId: "91cc18e048e53159",
     type: "columnChart",
     title: "Assigned-Region vs Cross-Region Revenue",
-    apply: setStackedColumnTotals,
+    apply(visual) {
+      setPosition(visual, { x: 594, width: 440 });
+      setStackedColumnTotals(visual);
+    },
   },
   {
     pageId: "97dd004d959bc353cfef",
@@ -94,14 +98,34 @@ const visualChanges = [
     visualId: "9f420e5778c837f2",
     type: "donutChart",
     title: "Orders by Status",
-    apply: setDonutDirectLabels,
+    apply(visual) {
+      setPosition(visual, { x: 1046, width: 370 });
+      setDonutStaticLabels(visual);
+    },
+  },
+  {
+    pageId: "0c293fb867ead9beb4cc",
+    visualId: "326bfac800472e91",
+    type: "clusteredBarChart",
+    title: "Top 10 Products by Revenue",
+    apply: setCompactTopTen,
+  },
+  {
+    pageId: "6e63e51a13c0cbcb29b1",
+    visualId: "5eeef9541c69b971",
+    type: "clusteredBarChart",
+    title: "Top 10 Products by Outward Units",
+    apply: setCompactTopTen,
   },
   {
     pageId: "0c293fb867ead9beb4cc",
     visualId: "7f298502e4afde13",
     type: "scatterChart",
-    title: "Category Price–Volume Matrix",
-    apply: setScatterStaticContext,
+    title: [
+      "Category Price–Volume Matrix",
+      "Top 6 Category Price–Volume Matrix",
+    ],
+    apply: setTopSixScatterStaticContext,
   },
 ];
 
@@ -118,7 +142,7 @@ const footerChanges = [
     visualId: "c7159e617b818b16",
     prefix: "Guide: ",
     body:
-      "The legend identifies categories; axes show units and average selling price, and size shows revenue. Tooltips add share and growth context.",
+      "Top six revenue categories are identified in the complete legend; axes show units and average selling price, and size shows revenue. Tooltips add share and growth context.",
   },
 ];
 
@@ -132,6 +156,17 @@ function quoted(value) {
 
 function solidColor(value) {
   return { solid: { color: literal(quoted(value)) } };
+}
+
+function setPosition(visual, values) {
+  visual.position ??= {};
+  Object.assign(visual.position, values);
+}
+
+function setTitle(visual, value) {
+  const title = visual.visual?.visualContainerObjects?.title?.[0]?.properties;
+  if (!title?.text) throw new Error(`${visual.name} is missing its title object.`);
+  title.text = literal(quoted(value));
 }
 
 function literalValue(property) {
@@ -208,12 +243,12 @@ function setStackedColumnTotals(visual) {
   ];
 }
 
-function setDonutDirectLabels(visual) {
+function setDonutStaticLabels(visual) {
   visual.visual.objects ??= {};
   const properties =
     visual.visual.objects.labels?.[0]?.properties ?? {};
   properties.show = literal("true");
-  properties.labelStyle = literal(quoted("Category, percent of total"));
+  properties.labelStyle = literal(quoted("Percent of total"));
   properties.percentageLabelPrecision = literal("1L");
   properties.position = literal(quoted("outside"));
   properties.overflow = literal("true");
@@ -225,10 +260,25 @@ function setDonutDirectLabels(visual) {
 
   const legend = visual.visual.objects.legend?.[0]?.properties;
   if (!legend) throw new Error("Orders by Status is missing its legend object.");
-  legend.show = literal("false");
+  legend.show = literal("true");
+  legend.position = literal(quoted("RightCenter"));
+  legend.showTitle = literal("false");
+  legend.fontSize = literal("8D");
 }
 
-function setScatterStaticContext(visual) {
+function setCompactTopTen(visual) {
+  const axis = visual.visual?.objects?.categoryAxis?.[0]?.properties;
+  const labels = visual.visual?.objects?.labels?.[0]?.properties;
+  if (!axis || !labels) {
+    throw new Error(`${visual.name} is missing its category-axis or label settings.`);
+  }
+  axis.preferredCategoryWidth = literal("6D");
+  axis.innerPadding = literal("2L");
+  axis.fontSize = literal("7D");
+  labels.fontSize = literal("7D");
+}
+
+function setTopSixScatterStaticContext(visual) {
   visual.visual.objects ??= {};
   visual.visual.objects.categoryLabels = [
     {
@@ -244,6 +294,32 @@ function setScatterStaticContext(visual) {
     throw new Error("Category Price–Volume Matrix is missing its legend object.");
   }
   legend.show = literal("true");
+  legend.position = literal(quoted("RightCenter"));
+  legend.fontSize = literal("8D");
+
+  visual.filterConfig = {
+    filters: [
+      {
+        name: "ProductPerformanceTop6RevenueCategories",
+        field: {
+          Column: {
+            Expression: { SourceRef: { Entity: "dim DimProduct" } },
+            Property: "CategoryName",
+          },
+        },
+        type: "VisualTopN",
+        filter: {
+          Version: 2,
+          From: [{ Name: "p", Entity: "dim DimProduct", Type: 0 }],
+          Where: [{ Condition: { VisualTopN: { ItemCount: 6 } } }],
+        },
+        howCreated: "User",
+        isHiddenInViewMode: true,
+        isLockedInViewMode: true,
+      },
+    ],
+  };
+  setTitle(visual, "Top 6 Category Price–Volume Matrix");
 }
 
 function setRichTextbox(visual, prefix, body) {
@@ -276,9 +352,12 @@ async function updateVisual(change) {
       `${change.visualId} expected ${change.type}, found ${visual.visual?.visualType}.`,
     );
   }
-  if (titleText(visual) !== change.title) {
+  const expectedTitles = Array.isArray(change.title)
+    ? change.title
+    : [change.title];
+  if (!expectedTitles.includes(titleText(visual))) {
     throw new Error(
-      `${change.visualId} expected title ${change.title}, found ${titleText(visual)}.`,
+      `${change.visualId} expected title ${expectedTitles.join(" or ")}, found ${titleText(visual)}.`,
     );
   }
   change.apply(visual);

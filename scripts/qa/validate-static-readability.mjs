@@ -46,6 +46,11 @@ const stackedColumns = new Set([
   "5e73e0e84737fd44",
 ]);
 
+const compactTopTenRankings = new Set([
+  "326bfac800472e91",
+  "5eeef9541c69b971",
+]);
+
 const issues = [];
 const evidence = {
   publicPages: 0,
@@ -207,10 +212,11 @@ function checkDonut(visual, file) {
   const legend = visual.visual.objects?.legend?.[0]?.properties;
   if (
     !isTrue(labels?.show) ||
-    unquote(literalValue(labels?.labelStyle)) !==
-      "Category, percent of total" ||
+    unquote(literalValue(labels?.labelStyle)) !== "Percent of total" ||
     unquote(literalValue(labels?.position)) !== "outside" ||
-    isTrue(legend?.show)
+    !isTrue(legend?.show) ||
+    unquote(literalValue(legend?.position)) !== "RightCenter" ||
+    visual.position?.width < 370
   ) {
     issue(
       "donut-direct-labels",
@@ -225,7 +231,15 @@ function checkDonut(visual, file) {
 function checkScatter(visual, file) {
   const labels = visual.visual.objects?.categoryLabels?.[0]?.properties;
   const legend = visual.visual.objects?.legend?.[0]?.properties;
-  if (isTrue(labels?.show) || !isTrue(legend?.show)) {
+  const topN =
+    visual.filterConfig?.filters?.[0]?.filter?.Where?.[0]?.Condition
+      ?.VisualTopN?.ItemCount;
+  if (
+    isTrue(labels?.show) ||
+    !isTrue(legend?.show) ||
+    unquote(literalValue(legend?.position)) !== "RightCenter" ||
+    topN !== 6
+  ) {
     issue(
       "scatter-static-context",
       `${visual.name} must retain its visible legend and suppress overlapping direct labels.`,
@@ -273,7 +287,9 @@ for (const pageId of publicPageIds) {
     if (type === "donutChart") checkDonut(visual, file);
     if (type === "scatterChart") checkScatter(visual, file);
     if (type === "clusteredBarChart") {
-      if (!isTrue(visual.visual.objects?.labels?.[0]?.properties?.show)) {
+      const labels = visual.visual.objects?.labels?.[0]?.properties;
+      const axis = visual.visual.objects?.categoryAxis?.[0]?.properties;
+      if (!isTrue(labels?.show)) {
         issue(
           "ranking-labels",
           `${visual.name} must expose its primary value without hover.`,
@@ -281,6 +297,19 @@ for (const pageId of publicPageIds) {
         );
       } else {
         evidence.labelledRankings += 1;
+      }
+      if (
+        compactTopTenRankings.has(visual.name) &&
+        (Number.parseFloat(literalValue(axis?.preferredCategoryWidth)) > 6 ||
+          Number.parseInt(literalValue(axis?.innerPadding), 10) > 2 ||
+          Number.parseFloat(literalValue(axis?.fontSize)) > 7 ||
+          Number.parseFloat(literalValue(labels?.fontSize)) > 7)
+      ) {
+        issue(
+          "top-ten-static-density",
+          `${visual.name} must use the compact density contract for ten visible rows.`,
+          relative(file),
+        );
       }
     }
     if (type === "tableEx") evidence.visibleTables += 1;

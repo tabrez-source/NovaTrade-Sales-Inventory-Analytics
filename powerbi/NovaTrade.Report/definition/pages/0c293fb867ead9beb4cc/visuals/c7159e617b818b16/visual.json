@@ -28,7 +28,7 @@
                     }
                   },
                   {
-                    "value": "The legend identifies categories; axes show units and average selling price, and size shows revenue. Tooltips add share and growth context.",
+                    "value": "Top six revenue categories are identified in the complete legend; axes show units and average selling price, and size shows revenue. Tooltips add share and growth context.",
                     "textStyle": {
                       "fontFamily": "'Segoe UI'",
                       "fontSize": "9.5pt",

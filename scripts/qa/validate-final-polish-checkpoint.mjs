@@ -29,7 +29,7 @@ const expectedPages = {
     title: "Product Performance",
     subtitle: "Assess portfolio coverage, category growth and price-volume mix.",
     footer:
-      "Guide: The legend identifies categories; axes show units and average selling price, and size shows revenue. Tooltips add share and growth context.",
+      "Guide: Top six revenue categories are identified in the complete legend; axes show units and average selling price, and size shows revenue. Tooltips add share and growth context.",
   },
   "6e63e51a13c0cbcb29b1": {
     title: "Inventory Operations",
