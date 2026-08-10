@@ -5,6 +5,12 @@ All notable changes to NovaTrade are documented here. The project follows
 
 ## [Unreleased]
 
+### Changed
+
+- Added a static-export readability layer for the five public report pages: compact trend labels, stacked-column totals, direct donut labels, and a collision-safe price-volume matrix legend.
+- Reframed interactive tooltips as supplemental context and removed hover-dependent instructions from public page footers.
+- Added deterministic report transformation and regression validation for PDF/screenshot readability without changing the semantic model, DAX, relationships, or RLS.
+
 ## [1.0.0] - 2026-08-09
 
 ### Added
