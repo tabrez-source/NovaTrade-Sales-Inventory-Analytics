@@ -28,7 +28,7 @@
                     }
                   },
                   {
-                    "value": "Filters apply page-wide. YoY is N/A without a prior-year period. Hover rankings for contribution, growth and cross-region context.",
+                    "value": "Filters apply page-wide. YoY is N/A without a prior-year period. Labels show primary values; tooltips add contribution, growth and cross-region context.",
                     "textStyle": {
                       "fontFamily": "'Segoe UI'",
                       "fontSize": "9.5pt",

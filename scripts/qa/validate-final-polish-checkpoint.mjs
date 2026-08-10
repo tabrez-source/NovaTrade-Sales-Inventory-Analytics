@@ -23,13 +23,13 @@ const expectedPages = {
     title: "Sales Performance",
     subtitle: "Track sales, territory results and distributor concentration.",
     footer:
-      "Guide: Filters apply page-wide. YoY is N/A without a prior-year period. Hover rankings for contribution, growth and cross-region context.",
+      "Guide: Filters apply page-wide. YoY is N/A without a prior-year period. Labels show primary values; tooltips add contribution, growth and cross-region context.",
   },
   "0c293fb867ead9beb4cc": {
     title: "Product Performance",
     subtitle: "Assess portfolio coverage, category growth and price-volume mix.",
     footer:
-      "Guide: Filters apply page-wide. Bubble position shows units and average selling price; size shows revenue. Hover for share and growth.",
+      "Guide: Top six revenue categories are identified in the complete legend; axes show units and average selling price, and size shows revenue. Tooltips add share and growth context.",
   },
   "6e63e51a13c0cbcb29b1": {
     title: "Inventory Operations",

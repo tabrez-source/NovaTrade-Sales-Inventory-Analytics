@@ -28,7 +28,7 @@
                     }
                   },
                   {
-                    "value": "Filters apply page-wide. Bubble position shows units and average selling price; size shows revenue. Hover for share and growth.",
+                    "value": "Top six revenue categories are identified in the complete legend; axes show units and average selling price, and size shows revenue. Tooltips add share and growth context.",
                     "textStyle": {
                       "fontFamily": "'Segoe UI'",
                       "fontSize": "9.5pt",

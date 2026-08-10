@@ -17,6 +17,7 @@ const checks = [
   ["Dynamic RLS", "validate-rls-governance-checkpoint.mjs"],
   ["All-time RLS page", "validate-rls-validation-all-time.mjs"],
   ["Final polish", "validate-final-polish-checkpoint.mjs"],
+  ["Static readability", "validate-static-readability.mjs"],
 ];
 
 const results = [];

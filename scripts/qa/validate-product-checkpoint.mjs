@@ -387,8 +387,10 @@ function validateTopProducts(visuals) {
   if (
     chart.position?.height < 284 ||
     Number.parseFloat(literalValue(categoryAxis?.preferredCategoryWidth)) >
-      8 ||
-    Number.parseInt(literalValue(categoryAxis?.innerPadding), 10) > 8
+      6 ||
+    Number.parseInt(literalValue(categoryAxis?.innerPadding), 10) > 2 ||
+    Number.parseFloat(literalValue(categoryAxis?.fontSize)) > 7 ||
+    Number.parseFloat(literalValue(labels?.fontSize)) > 7
   ) {
     addIssue(
       "top-products-density",
@@ -423,7 +425,7 @@ function validateTopProducts(visuals) {
 function validatePriceVolume(visuals) {
   const chart = findByTitle(
     visuals,
-    "Category Price–Volume Matrix",
+    "Top 6 Category Price–Volume Matrix",
   );
   if (!chart) return;
   if (chart.visual?.visualType !== "scatterChart") {
@@ -458,10 +460,14 @@ function validatePriceVolume(visuals) {
   const labels =
     chart.visual?.objects?.categoryLabels?.[0]?.properties;
   const bubbles = chart.visual?.objects?.bubbles?.[0]?.properties;
+  const topN =
+    chart.filterConfig?.filters?.[0]?.filter?.Where?.[0]?.Condition
+      ?.VisualTopN?.ItemCount;
   if (
     literalValue(legend?.show) !== "true" ||
     literalValue(legend?.position) !== "'RightCenter'" ||
-    literalValue(labels?.show) !== "false"
+    literalValue(labels?.show) !== "false" ||
+    topN !== 6
   ) {
     addIssue(
       "price-volume-labels",
@@ -475,7 +481,7 @@ function validatePriceVolume(visuals) {
     );
   }
   evidence.priceVolume =
-    "six category points; units x ASP; sales-revenue bubble size; visible category legend";
+    "top six revenue categories; units x ASP; sales-revenue bubble size; complete visible legend";
 }
 
 function validatePortfolioTable(visuals) {

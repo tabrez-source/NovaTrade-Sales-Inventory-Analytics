@@ -354,7 +354,7 @@
             "text": {
               "expr": {
                 "Literal": {
-                  "Value": "'Category Price–Volume Matrix'"
+                  "Value": "'Top 6 Category Price–Volume Matrix'"
                 }
               }
             }
@@ -376,5 +376,45 @@
       ]
     },
     "drillFilterOtherVisuals": true
+  },
+  "filterConfig": {
+    "filters": [
+      {
+        "name": "ProductPerformanceTop6RevenueCategories",
+        "field": {
+          "Column": {
+            "Expression": {
+              "SourceRef": {
+                "Entity": "dim DimProduct"
+              }
+            },
+            "Property": "CategoryName"
+          }
+        },
+        "type": "VisualTopN",
+        "filter": {
+          "Version": 2,
+          "From": [
+            {
+              "Name": "p",
+              "Entity": "dim DimProduct",
+              "Type": 0
+            }
+          ],
+          "Where": [
+            {
+              "Condition": {
+                "VisualTopN": {
+                  "ItemCount": 6
+                }
+              }
+            }
+          ]
+        },
+        "howCreated": "User",
+        "isHiddenInViewMode": true,
+        "isLockedInViewMode": true
+      }
+    ]
   }
 }

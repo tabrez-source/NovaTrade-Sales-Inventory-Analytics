@@ -340,8 +340,12 @@ function validateTopProducts(visuals) {
   const axis = chart.visual?.objects?.categoryAxis?.[0]?.properties;
   if (
     chart.position?.height < 284 ||
-    Number.parseFloat(literalValue(axis?.preferredCategoryWidth)) > 8 ||
-    Number.parseInt(literalValue(axis?.innerPadding), 10) > 8
+    Number.parseFloat(literalValue(axis?.preferredCategoryWidth)) > 6 ||
+    Number.parseInt(literalValue(axis?.innerPadding), 10) > 2 ||
+    Number.parseFloat(literalValue(axis?.fontSize)) > 7 ||
+    Number.parseFloat(
+      literalValue(chart.visual?.objects?.labels?.[0]?.properties?.fontSize),
+    ) > 7
   ) {
     addIssue(
       "top-products-density",

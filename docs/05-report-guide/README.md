@@ -79,7 +79,27 @@ NovaTrade uses a 1440 × 810 canvas, a shared navigation rail, consistent metric
 - Navigation buttons are keyboard-accessible and use unique tab-order positions.
 - Colors reinforce meaning but titles, legends, labels, and alt text carry the same information.
 - Ranked values use compact display units without changing the underlying measure.
+- Primary chart values and category identities remain readable in static screenshots and PDF exports; tooltips add secondary context only.
+- Release evidence uses the canonical `Year = 2025` and secondary slicer `All` state on every public page.
 - Hidden governance pages are excluded from standard consumer tabs.
+
+## Static export contract
+
+- Monthly single-series trends show compact direct values.
+- The selected-year sales trend is labelled directly while the prior-year line remains a quieter shape comparator.
+- The two-series inventory trend labels both flows with opposite label positions.
+- Stacked monthly revenue charts show compact totals instead of labelling every segment.
+- The order-status donut uses percentage labels plus a complete right-side status legend.
+- Top 10 product rankings use the compact ten-row density contract so the final row is visible without scrolling.
+- The price-volume matrix is limited to the Top 6 revenue categories so its complete legend is visible; axes and bubble size carry the primary comparison, while the adjacent portfolio table retains full detail.
+- The final PDF must still be exported from Power BI Desktop and checked for clipping, collisions, and auto-suppressed labels before release.
+
+### Canonical export checklist
+
+1. Set every public page to `Year = 2025`.
+2. Set Physical Region, Reporting Region, Operational Godown, and Product Category to `All` on their respective pages.
+3. Return every scrollable table to its first row.
+4. Export the five public pages, then verify filters, titles, labels, legends, and the tenth ranked row in the PDF itself.
 
 ## Release evidence
 
