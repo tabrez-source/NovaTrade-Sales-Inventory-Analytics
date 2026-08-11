@@ -5,6 +5,8 @@
 [![SQL Server](https://img.shields.io/badge/SQL%20Server-Staging%20%7C%20OLTP%20%7C%20DW-CC2927?logo=microsoftsqlserver&logoColor=white)](sql/README.md)
 [![Data](https://img.shields.io/badge/Data-Synthetic-0B6F6A)](docs/01-project-overview/README.md#data-disclosure)
 
+**Explore:** [Live case study](https://novatrade.shamshtabrez.com) · [Personal portfolio](https://shamshtabrez.com) · [v1.0.0 release](https://github.com/tabrez-source/NovaTrade-Sales-Inventory-Analytics/releases/tag/v1.0.0)
+
 NovaTrade is an end-to-end business intelligence portfolio project for a synthetic Indian product-distribution company. It turns six years of generated sales and inventory-movement data into a governed SQL Server warehouse, a star-shaped Power BI semantic model, and five decision-focused report pages.
 
 > **Data disclosure:** All companies, people, identities, transactions, and figures are synthetic and illustrative. NovaTrade is independent and is not affiliated with a real company.
@@ -22,7 +24,7 @@ NovaTrade is an end-to-end business intelligence portfolio project for a synthet
 | Power BI model | 2 fact tables, 8 business dimensions, 1 security table, 81 measures, 11 active relationships |
 | Report experience | 5 public analytical pages, 4 hidden governance/security pages, 1 hidden UI template |
 | Security | Dynamic branch-level RLS with global, regional, inactive, and unknown-user behavior |
-| Quality | 10 analytical/PBIP validators plus repository-package, accessibility, privacy, and CI checks |
+| Quality | 12 automated repository and Power BI validators, plus CI |
 
 ## Decisions the solution supports
 
@@ -109,11 +111,11 @@ The validation summary and evidence boundaries are documented in [validation and
 
 ## Security validation statement
 
-Dynamic branch-level RLS was manually validated in Power BI Desktop with authorized regional, executive, and unknown personas. Automated fixtures additionally validate inactive-user fail-closed behavior. Static branch-level behavior was validated in Power BI Service. Multi-account dynamic identity assignment in the Service was not tested, so it is not claimed.
+Dynamic branch-level RLS was manually validated in Power BI Desktop with authorized regional, executive, and unknown personas. Automated fixtures additionally validate inactive-user fail-closed behavior. In Power BI Service, **Test as role → Other user** confirmed that the synthetic Mumbai Sales Head identity is restricted to the West branch. Separate tenant accounts were not provisioned, so multi-account identity assignment is not claimed.
 
 ## Release
 
-[`v1.0.0`](https://github.com/tabrez-source/NovaTrade-Sales-Inventory-Analytics/releases/tag/v1.0.0) is the first portfolio release. It packages the validated PBIP source, reproducible data and SQL scripts, dynamic RLS fixtures, automated QA, documentation, and seven approved final-state screenshots. See the [release notes](docs/11-portfolio-case-study/release-notes-v1.0.0.md).
+[`v1.0.0`](https://github.com/tabrez-source/NovaTrade-Sales-Inventory-Analytics/releases/tag/v1.0.0) is the first portfolio release. It packages the validated PBIP source, reproducible data and SQL scripts, dynamic RLS fixtures, automated QA, documentation, and seven approved final-state screenshots. Current `main` also includes the final static-export readability gate, validated by all 12 automated checks. See the [release notes](docs/11-portfolio-case-study/release-notes-v1.0.0.md).
 
 ## Documentation
 
