@@ -79,3 +79,7 @@ public class FakeSqlcmd {
     $env:NOVATRADE_TEST_MODE = $originalMode
     if (Test-Path -LiteralPath $temporary) { Remove-Item -LiteralPath $temporary -Recurse -Force }
 }
+
+# Negative cases leave a nonzero native exit code for GitHub's PowerShell wrapper.
+# Report suite success only after every assertion and cleanup has completed.
+exit 0
