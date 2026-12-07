@@ -5,6 +5,12 @@ All notable changes to NovaTrade are documented here. The project follows
 
 ## [Unreleased]
 
+### Added
+
+- A CMD entry point for local read-only SQL catalog collection, with unique evidence folders, exit and completion checks, and Git/source fingerprints.
+- Windows smoke tests in the existing Power BI CI workflow using a fake SQLCMD; no database connection or deployment occurs in CI.
+- Local audit operating guidance and an explicit boundary between collection success and recovery readiness.
+
 ### Changed
 
 - Added a static-export readability layer for the five public report pages: compact trend labels, stacked-column totals, a complete status legend, dense Top 10 rankings, and a collision-safe Top 6 price-volume matrix.

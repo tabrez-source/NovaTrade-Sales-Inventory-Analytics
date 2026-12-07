@@ -30,6 +30,7 @@ data/sql_load/
 
 # Local-only NovaTrade workspace if it is accidentally created in the repo
 NovaTrade-Private/
+NovaTrade-Local-Evidence/
 
 # SQL Server artifacts
 *.bak
