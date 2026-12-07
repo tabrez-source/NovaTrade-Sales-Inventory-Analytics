@@ -5,6 +5,10 @@ All notable changes to NovaTrade are documented here. The project follows
 
 ## [Unreleased]
 
+### Fixed
+
+- Return an explicit success exit code after all audit smoke-test assertions and cleanup, so GitHub Actions does not inherit the final expected failure case's exit code.
+
 ### Added
 
 - A CMD entry point for local read-only SQL catalog collection, with unique evidence folders, exit and completion checks, and Git/source fingerprints.
