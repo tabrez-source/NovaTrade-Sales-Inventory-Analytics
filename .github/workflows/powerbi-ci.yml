@@ -23,6 +23,7 @@ on:
       - "scripts/qa/**"
       - "scripts/powerbi/**"
       - "scripts/setup/**"
+      - "scripts/automation/**"
       - ".github/workflows/powerbi-ci.yml"
   push:
     branches:
@@ -46,6 +47,7 @@ on:
       - "scripts/qa/**"
       - "scripts/powerbi/**"
       - "scripts/setup/**"
+      - "scripts/automation/**"
       - ".github/workflows/powerbi-ci.yml"
   workflow_dispatch:
 
@@ -57,6 +59,19 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  audit-runner:
+    name: Test local audit automation
+    runs-on: windows-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out exact source
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - name: Test CMD runner without a database
+        shell: powershell
+        run: ./scripts/qa/test-audit-runner.ps1
+
   validate:
     name: Validate PBIP sources
     runs-on: ubuntu-latest
@@ -103,6 +118,9 @@ jobs:
             ":(glob)scripts/qa/*.mjs"
             ":(glob)scripts/powerbi/*.mjs"
             ":(glob)scripts/setup/*.ps1"
+            ":(glob)scripts/automation/*.cmd"
+            ":(glob)scripts/automation/*.ps1"
+            ":(glob)scripts/qa/*.ps1"
             ":(glob)sql/**/*.sql"
           )
 

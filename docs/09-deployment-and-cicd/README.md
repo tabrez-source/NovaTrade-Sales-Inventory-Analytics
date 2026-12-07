@@ -2,6 +2,10 @@
 
 ## Delivery model
 
+The [local SQL audit extension](local-audit-automation.md) adds one-command
+evidence collection on Windows and a hosted smoke-test job in the existing CI.
+It does not automate database loads, recovery, or Power BI refresh.
+
 The repository treats the PBIP source as the deployable analytical artifact. GitHub validates serialized source before merge; Power BI Desktop provides the final runtime/render gate; Power BI Service deployment and identity assignment remain controlled manual steps for this portfolio release.
 
 ## CI flow
